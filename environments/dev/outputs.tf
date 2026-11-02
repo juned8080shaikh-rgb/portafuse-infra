@@ -1,0 +1,104 @@
+output "vpc_id" {
+  value = aws_vpc.main.id
+}
+
+output "availability_zones" {
+  value = local.azs
+}
+
+output "public_subnet_ids" {
+  value = [
+    aws_subnet.main["public_a"].id,
+    aws_subnet.main["public_b"].id
+  ]
+}
+
+output "application_subnet_ids" {
+  value = [
+    aws_subnet.main["app_a"].id,
+    aws_subnet.main["app_b"].id
+  ]
+}
+
+output "database_subnet_ids" {
+  value = [
+    aws_subnet.main["database_a"].id,
+    aws_subnet.main["database_b"].id
+  ]
+}
+
+output "nat_public_ip" {
+  value = aws_eip.nat.public_ip
+}
+
+output "database_client_security_group_id" {
+  value = aws_security_group.database_client.id
+}
+
+output "database_security_group_id" {
+  value = aws_security_group.database.id
+}
+
+output "database_subnet_group_name" {
+  value = aws_db_subnet_group.main.name
+}
+
+output "database_identifier" {
+  value = aws_db_instance.postgres.identifier
+}
+
+output "database_address" {
+  value = aws_db_instance.postgres.address
+}
+
+output "database_port" {
+  value = aws_db_instance.postgres.port
+}
+
+output "database_name" {
+  value = aws_db_instance.postgres.db_name
+}
+
+output "database_master_secret_arn" {
+  value = aws_db_instance.postgres.master_user_secret[0].secret_arn
+}
+
+output "database_admin_instance_id" {
+  value = aws_instance.database_admin.id
+}
+
+output "migration_bucket_name" {
+  value = aws_s3_bucket.migration.id
+}
+
+output "application_database_secret_arn" {
+  value = aws_secretsmanager_secret.app_database.arn
+}
+
+output "cache_client_security_group_id" {
+  value = aws_security_group.cache_client.id
+}
+
+output "cache_security_group_id" {
+  value = aws_security_group.cache.id
+}
+
+output "cache_subnet_group_name" {
+  value = aws_elasticache_subnet_group.main.name
+}
+
+output "cache_identifier" {
+  value = aws_elasticache_replication_group.main.replication_group_id
+}
+
+output "cache_address" {
+  value = aws_elasticache_replication_group.main.primary_endpoint_address
+}
+
+output "cache_port" {
+  value = aws_elasticache_replication_group.main.port
+}
+
+output "cache_secret_arn" {
+  value = aws_secretsmanager_secret.cache.arn
+}
