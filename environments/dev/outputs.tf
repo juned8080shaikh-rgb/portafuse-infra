@@ -102,3 +102,19 @@ output "cache_port" {
 output "cache_secret_arn" {
   value = aws_secretsmanager_secret.cache.arn
 }
+
+output "product_images_bucket_name" {
+  value = aws_s3_bucket.product_images.id
+}
+
+output "product_images_distribution_id" {
+  value = aws_cloudfront_distribution.product_images.id
+}
+
+output "product_images_cdn_domain" {
+  value = aws_cloudfront_distribution.product_images.domain_name
+}
+
+output "product_images_base_url" {
+  value = "https://${aws_cloudfront_distribution.product_images.domain_name}"
+}
