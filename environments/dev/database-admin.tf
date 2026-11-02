@@ -59,7 +59,8 @@ resource "aws_instance" "database_admin" {
 
   vpc_security_group_ids = [
     aws_security_group.database_admin.id,
-    aws_security_group.database_client.id
+    aws_security_group.database_client.id,
+    aws_security_group.cache_client.id
   ]
 
   metadata_options {
