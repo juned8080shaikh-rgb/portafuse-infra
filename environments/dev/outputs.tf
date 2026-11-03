@@ -124,3 +124,19 @@ output "product_images_base_url" {
     "https://${aws_cloudfront_distribution.product_images[0].domain_name}"
   ) : null
 }
+
+output "notification_queue_url" {
+  value = aws_sqs_queue.notifications.url
+}
+
+output "notification_queue_arn" {
+  value = aws_sqs_queue.notifications.arn
+}
+
+output "notification_dlq_url" {
+  value = aws_sqs_queue.notifications_dlq.url
+}
+
+output "notification_dlq_arn" {
+  value = aws_sqs_queue.notifications_dlq.arn
+}
