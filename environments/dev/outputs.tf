@@ -108,13 +108,19 @@ output "product_images_bucket_name" {
 }
 
 output "product_images_distribution_id" {
-  value = aws_cloudfront_distribution.product_images.id
+  value = var.enable_product_images_cdn ? (
+    aws_cloudfront_distribution.product_images[0].id
+  ) : null
 }
 
 output "product_images_cdn_domain" {
-  value = aws_cloudfront_distribution.product_images.domain_name
+  value = var.enable_product_images_cdn ? (
+    aws_cloudfront_distribution.product_images[0].domain_name
+  ) : null
 }
 
 output "product_images_base_url" {
-  value = "https://${aws_cloudfront_distribution.product_images.domain_name}"
+  value = var.enable_product_images_cdn ? (
+    "https://${aws_cloudfront_distribution.product_images[0].domain_name}"
+  ) : null
 }

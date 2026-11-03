@@ -11,6 +11,7 @@ resource "aws_cloudfront_origin_access_control" "product_images" {
 }
 
 resource "aws_cloudfront_distribution" "product_images" {
+  count           = var.enable_product_images_cdn ? 1 : 0
   enabled         = true
   is_ipv6_enabled = true
   comment         = "Portafuse product image delivery"
@@ -61,41 +62,45 @@ resource "aws_s3_bucket_policy" "product_images" {
   policy = jsonencode({
     Version = "2012-10-17"
 
-    Statement = [
-      {
-        Sid    = "AllowCloudFrontProductReads"
-        Effect = "Allow"
+    Statement = concat(
+      [
+        {
+          Sid       = "DenyInsecureTransport"
+          Effect    = "Deny"
+          Principal = "*"
+          Action    = "s3:*"
 
-        Principal = {
-          Service = "cloudfront.amazonaws.com"
-        }
+          Resource = [
+            aws_s3_bucket.product_images.arn,
+            "${aws_s3_bucket.product_images.arn}/*"
+          ]
 
-        Action   = "s3:GetObject"
-        Resource = "${aws_s3_bucket.product_images.arn}/products/*"
-
-        Condition = {
-          StringEquals = {
-            "AWS:SourceArn" = aws_cloudfront_distribution.product_images.arn
+          Condition = {
+            Bool = {
+              "aws:SecureTransport" = "false"
+            }
           }
         }
-      },
-      {
-        Sid       = "DenyInsecureTransport"
-        Effect    = "Deny"
-        Principal = "*"
-        Action    = "s3:*"
+      ],
+      var.enable_product_images_cdn ? [
+        {
+          Sid    = "AllowCloudFrontProductReads"
+          Effect = "Allow"
 
-        Resource = [
-          aws_s3_bucket.product_images.arn,
-          "${aws_s3_bucket.product_images.arn}/*"
-        ]
+          Principal = {
+            Service = "cloudfront.amazonaws.com"
+          }
 
-        Condition = {
-          Bool = {
-            "aws:SecureTransport" = "false"
+          Action   = "s3:GetObject"
+          Resource = "${aws_s3_bucket.product_images.arn}/products/*"
+
+          Condition = {
+            StringEquals = {
+              "AWS:SourceArn" = aws_cloudfront_distribution.product_images[0].arn
+            }
           }
         }
-      }
-    ]
+      ] : []
+    )
   })
 }
