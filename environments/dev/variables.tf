@@ -3,3 +3,8 @@ variable "enable_product_images_cdn" {
   type        = bool
   default     = false
 }
+
+variable "ses_sender_email" {
+  description = "Email address owned by the project operator for SES sender verification"
+  type        = string
+}
