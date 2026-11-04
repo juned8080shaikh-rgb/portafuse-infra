@@ -15,3 +15,4 @@
 backups/
 crash.log
 crash.*.log
+dev.auto.tfvars
