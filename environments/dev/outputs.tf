@@ -140,3 +140,11 @@ output "notification_dlq_url" {
 output "notification_dlq_arn" {
   value = aws_sqs_queue.notifications_dlq.arn
 }
+
+output "ses_sender_email" {
+  value = aws_sesv2_email_identity.sender.email_identity
+}
+
+output "ses_sender_identity_arn" {
+  value = aws_sesv2_email_identity.sender.arn
+}
