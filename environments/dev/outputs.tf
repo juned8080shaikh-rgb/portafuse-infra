@@ -148,3 +148,17 @@ output "ses_sender_email" {
 output "ses_sender_identity_arn" {
   value = aws_sesv2_email_identity.sender.arn
 }
+
+output "ecr_repository_urls" {
+  value = {
+    for component, repository in aws_ecr_repository.application :
+    component => repository.repository_url
+  }
+}
+
+output "ecr_repository_arns" {
+  value = {
+    for component, repository in aws_ecr_repository.application :
+    component => repository.arn
+  }
+}
