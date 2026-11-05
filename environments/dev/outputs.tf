@@ -162,3 +162,10 @@ output "ecr_repository_arns" {
     component => repository.arn
   }
 }
+
+output "github_ecr_push_role_arns" {
+  value = {
+    for component, role in aws_iam_role.github_ecr_push :
+    component => role.arn
+  }
+}
