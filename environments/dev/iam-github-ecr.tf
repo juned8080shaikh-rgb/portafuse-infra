@@ -20,10 +20,10 @@ resource "aws_iam_role" "github_ecr_push" {
 
       Action = "sts:AssumeRoleWithWebIdentity"
 
-      Condition = {
-        StringEquals = {
-          "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:juned8080shaikh-rgb/portafuse-${each.key}:ref:refs/heads/main"
+      locals = {
+        github_ecr_oidc_subjects = {
+          frontend = "repo:juned8080shaikh-rgb@318397925/portafuse-frontend@1443208652:ref:refs/heads/main"
+          backend  = "repo:juned8080shaikh-rgb@318397925/portafuse-backend@1443208652:ref:refs/heads/main"
         }
       }
     }]
