@@ -169,3 +169,18 @@ output "github_ecr_push_role_arns" {
     component => role.arn
   }
 }
+
+output "eks_cluster_name" {
+  description = "EKS cluster name"
+  value       = aws_eks_cluster.main.name
+}
+
+output "eks_cluster_endpoint" {
+  description = "EKS API server endpoint"
+  value       = aws_eks_cluster.main.endpoint
+}
+
+output "app_runtime_secret_arn" {
+  description = "Secrets Manager ARN for application runtime environment variables"
+  value       = aws_secretsmanager_secret.app_runtime.arn
+}
